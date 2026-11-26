@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dff0">
+  <title>Worm Garden Adventure | SJKT Vivekananda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="school-header">
+    <img src="school-logo.png" alt="SJKT Vivekananda school logo" class="school-logo">
+    <div>
+      <p class="eyebrow">SJKT VIVEKANANDA P.J.</p>
+      <h1>Worm Garden Adventure</h1>
+      <p class="tagline">Learn English • Play • Shine! ✨</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen home-screen">
+      <div class="welcome-card">
+        <div class="welcome-art" aria-hidden="true">🌷 🐛 🌼 🦋</div>
+        <h2>Ready for a lovely learning adventure?</h2>
+        <p>Choose your challenge. Move the worms, answer English questions and collect stars!</p>
+        <div class="level-cards">
+          <button class="level-card beginner" data-level="beginner">
+            <span class="level-emoji">🌸</span><strong>BEGINNER</strong>
+            <span>30 worms · 10 questions</span><small>7 lives</small>
+            <span class="mini-scene">A whole class cheers for you!</span>
+          </button>
+          <button class="level-card intermediate" data-level="intermediate">
+            <span class="level-emoji">💙</span><strong>INTERMEDIATE</strong>
+            <span>45 worms · 10 questions</span><small>5 lives</small>
+            <span class="mini-scene">Teacher says: Keep on rocking, my dear!</span>
+          </button>
+          <button class="level-card expert" data-level="expert">
+            <span class="level-emoji">⚡</span><strong>EXPERT</strong>
+            <span>50 worms · 10 questions</span><small>3 lives</small>
+            <span class="mini-scene">Can you beat the thunder challenge?</span>
+          </button>
+        </div>
+        <p class="tiny-note">Tip: Tap a worm. If another worm blocks its way, answer an English question to help it escape.</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="scene-banner">
+        <div id="sceneCharacter" class="scene-character" aria-live="polite"></div>
+        <div class="scene-copy"><span id="sceneLabel"></span><h2 id="sceneMessage"></h2></div>
+        <button id="homeButton" class="soft-button">⌂ Home</button>
+      </div>
+      <div class="stats">
+        <div class="stat">🐛 <span id="wormCount">30</span><small>Worms left</small></div>
+        <div class="stat">⭐ <span id="starCount">0</span><small>Stars</small></div>
+        <div class="stat">❤️ <span id="lifeCount">7</span><small>Lives</small></div>
+        <div class="stat progress-stat"><div class="progress-label"><span>Progress</span><span id="progressText">0%</span></div><div class="progress-track"><div id="progressBar"></div></div></div>
+      </div>
+      <div class="board-wrap">
+        <div class="board-heading"><span>🌿 Worm Garden</span><span id="boardTip">Tap a worm to help it escape!</span></div>
+        <div id="wormBoard" class="worm-board" aria-label="Worm game board"></div>
+      </div>
+      <div class="game-actions">
+        <button id="hintButton" class="soft-button">💡 Hint</button>
+        <button id="restartButton" class="soft-button">↻ Restart</button>
+        <button id="changeButton" class="soft-button">🎚 Change level</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="quizModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="questionText">
+    <div class="modal-card quiz-card">
+      <div class="modal-top"><span>🧠 English challenge</span><button class="close-button" id="closeQuiz" aria-label="Close">×</button></div>
+      <p id="questionNumber" class="question-number"></p>
+      <h2 id="questionText"></h2>
+      <div id="answerOptions" class="answer-options"></div>
+      <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="endModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card end-card">
+      <div id="endEmoji" class="end-emoji">🏆</div>
+      <h2 id="endTitle">Amazing work!</h2>
+      <p id="endMessage"></p>
+      <div class="end-actions"><button id="playAgainButton" class="primary-button">Play again</button><button id="endHomeButton" class="soft-button">Home</button></div>
+      <div class="confetti" aria-hidden="true">🎉 ✨ 🎊 ⭐ 🎉</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <footer>Made for learning and fun at <strong>SJKT Vivekananda P.J.</strong> 💗</footer>
+  <script src="script.js"></script>
+</body>
+</html>
